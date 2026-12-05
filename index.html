@@ -1251,6 +1251,151 @@
         padding: 7px 12px;
       }
     }
+    /* === STAGE INTRO MODAL & ANIMATIONS === */
+    #stageIntroOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #stageIntroOverlay.active { display: flex; }
+    .stage-intro-card {
+      width: min(560px, 95vw);
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      color: #1e293b;
+      border: 4px solid #38bdf8;
+      animation: introPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes introPopIn {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .stage-intro-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .stage-intro-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: #0f172a;
+    }
+    .stage-intro-desc {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #334155;
+      margin: 0 0 14px;
+    }
+    .stage-intro-anim-box {
+      position: relative;
+      height: 130px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      border: 2px dashed #7dd3fc;
+      border-radius: 16px;
+      margin: 0 auto 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .stage-intro-example {
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+      color: #422006;
+      margin-bottom: 18px;
+    }
+    .stage-intro-example strong { color: #854d0e; }
+
+    /* Animasi Stage 1: Buah meluncur masuk ke kotak rumpang */
+    .anim-s1-wrap { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; color: #0f172a; }
+    .anim-s1-blank {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 74px; height: 34px; border-radius: 10px;
+      background: #fff; border: 2px solid #0284c7; color: #0284c7;
+      font-weight: 800; position: relative; overflow: hidden;
+    }
+    .anim-s1-word {
+      animation: s1Fill 2.8s infinite ease-in-out;
+    }
+    @keyframes s1Fill {
+      0%, 25% { opacity: 0; transform: translateY(24px) scale(0.8); }
+      45%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    /* Animasi Stage 2: Bidikan mengarah ke buah kata tanya */
+    .anim-s2-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .anim-fruit-pill {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 6px 12px; font-weight: 800; font-size: 0.82rem; color: #334155;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .anim-fruit-pill.target { border-color: #22c55e; color: #15803d; animation: s2Pulse 2.4s infinite; }
+    .anim-fruit-pill img { width: 32px; height: 32px; object-fit: contain; }
+    .anim-crosshair {
+      position: absolute; font-size: 1.8rem; pointer-events: none;
+      animation: s2Aim 2.4s infinite ease-in-out;
+    }
+    @keyframes s2Aim {
+      0% { transform: translate(-70px, 20px) scale(1.1); opacity: 0.7; }
+      45%, 75% { transform: translate(0px, -4px) scale(1); opacity: 1; }
+      85% { transform: translate(0px, -4px) scale(1.3); opacity: 1; }
+      100% { transform: translate(-70px, 20px) scale(1.1); opacity: 0.7; }
+    }
+    @keyframes s2Pulse {
+      0%, 40% { transform: scale(1); background: #fff; }
+      55%, 80% { transform: scale(1.08); background: #dcfce7; }
+      100% { transform: scale(1); background: #fff; }
+    }
+
+    /* Animasi Stage 3: 3 potongan kata berurutan 1 -> 2 -> 3 */
+    .anim-s3-wrap { display: flex; align-items: center; gap: 8px; }
+    .anim-s3-step {
+      background: #fff; border: 2px solid #0284c7; border-radius: 12px;
+      padding: 6px 10px; font-weight: 800; font-size: 0.85rem; color: #0369a1;
+      opacity: 0; transform: translateY(14px);
+    }
+    .anim-s3-step.s1 { animation: s3Pop1 3s infinite; }
+    .anim-s3-step.s2 { animation: s3Pop2 3s infinite; }
+    .anim-s3-step.s3 { animation: s3Pop3 3s infinite; }
+    .anim-s3-arrow { color: #0284c7; font-weight: 900; }
+    @keyframes s3Pop1 {
+      0%, 10% { opacity: 0; transform: translateY(14px); }
+      20%, 85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes s3Pop2 {
+      0%, 30% { opacity: 0; transform: translateY(14px); }
+      40%, 85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes s3Pop3 {
+      0%, 50% { opacity: 0; transform: translateY(14px); }
+      60%, 85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1273,11 +1418,11 @@
 
       <div class="login-template-center">
         <div class="cartoon-logo-wrap">
-          <div class="cartoon-logo-sub">🎯 BIDIKAN KILAT 🍎</div>
+          <div class="cartoon-logo-sub" style="white-space: nowrap; font-size: clamp(0.85rem, 2.2vw, 1.15rem);">🎯 Belajar Bahasa Indonesia 🍎</div>
           <div class="cartoon-logo-main">TEMBAK TANYA</div>
         </div>
 
-        <div class="cartoon-login-pill">LOGIN • SMPLB</div>
+        <div class="cartoon-login-pill">Jenjang SMPLB Kelas 9 Tunarungu</div>
 
         <div class="template-btn-stack">
           <button id="btnOpenPlayerSetup" type="button" class="btn-template-3d">
@@ -1970,8 +2115,17 @@
       }
 
       function spawnMissionTargets(options = []) {
-        const combined = options.slice();
-        const bombCount = options.length >= 3 ? 2 : 1;
+        const combined = [];
+        // Gandakan opsi agar buah yang melayang lebih banyak & meriah
+        for (let copy = 0; copy < 2; copy++) {
+          options.forEach((opt, i) => {
+            combined.push({
+              ...opt,
+              id: `${opt.id}-c${copy}-${i}`
+            });
+          });
+        }
+        const bombCount = options.length >= 3 ? 3 : 2;
         for (let b = 0; b < bombCount; b++) {
           combined.push({
             id: `bomb-${b}-${Date.now()}`,
@@ -1985,7 +2139,7 @@
 
         const total = combined.length;
         engine.targets = combined.map((opt, idx) =>
-          buildFruitItem(opt, idx, total, (idx % 2) * 22, Boolean(opt.isBomb))
+          buildFruitItem(opt, idx, total, (idx % 3) * 20, Boolean(opt.isBomb))
         );
       }
 
@@ -2750,192 +2904,9 @@
         {
           id: "S1-01",
           stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Benda / Hal",
-          dailyContext: "Ibu masak nasi goreng di dapur.",
-          cluePrompt: "Tanya nama makanan:",
-          expectedCategory: "APA",
-          feedbackHint: "Untuk tanya benda atau makanan, pakai kata APA.",
-          exampleSentence: "Contoh: Apa yang dimasak Ibu?",
-          options: [
-            { id: "o1", label: "APA", category: "APA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-02",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Orang / Tokoh",
-          dailyContext: "Rani menyapu halaman sekolah bersama guru piket sebelum bel masuk.",
-          cluePrompt: "Kita ingin menanyakan orang yang melakukan pekerjaan tersebut.",
-          expectedCategory: "SIAPA",
-          feedbackHint: "Untuk menanyakan orang atau pelaku kegiatan, gunakan kata tanya SIAPA.",
-          exampleSentence: "Contoh: Siapa yang menyapu halaman sekolah?",
-          options: [
-            { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "MENGAPA", category: "MENGAPA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-03",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Waktu / Hari / Jam",
-          dailyContext: "Jadwal upacara bendera di sekolah dimulai pukul 07.00 pagi setiap Senin.",
-          cluePrompt: "Kita ingin menanyakan waktu kejadian berlangsung.",
-          expectedCategory: "KAPAN",
-          feedbackHint: "Untuk menanyakan waktu, jam, atau hari, gunakan kata tanya KAPAN.",
-          exampleSentence: "Contoh: Kapan upacara bendera dimulai?",
-          options: [
-            { id: "o1", label: "KAPAN", category: "KAPAN", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "APA", category: "APA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-04",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Tempat / Lokasi",
-          dailyContext: "Budi membeli roti dan air mineral di kantin saat jam istirahat.",
-          cluePrompt: "Kita ingin menanyakan tempat kegiatan membeli itu terjadi.",
-          expectedCategory: "DIMANA",
-          feedbackHint: "Untuk menanyakan tempat atau lokasi, gunakan kata tanya DIMANA.",
-          exampleSentence: "Contoh: Dimana Budi membeli roti?",
-          options: [
-            { id: "o1", label: "DIMANA", category: "DIMANA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-05",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Cara / Proses",
-          dailyContext: "Dina melipat kertas origami menjadi bentuk perahu langkah demi langkah.",
-          cluePrompt: "Kita ingin menanyakan cara atau langkah membuat lipatan tersebut.",
-          expectedCategory: "BAGAIMANA",
-          feedbackHint: "Untuk menanyakan cara, proses, atau keadaan, gunakan BAGAIMANA.",
-          exampleSentence: "Contoh: Bagaimana cara melipat kertas origami?",
-          options: [
-            { id: "o1", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-06",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Alasan / Sebab",
-          dailyContext: "Tono memakai payung dan jas hujan karena langit tampak gelap dan mendung.",
-          cluePrompt: "Kita ingin menanyakan alasan atau sebab Tono memakai payung.",
-          expectedCategory: "MENGAPA",
-          feedbackHint: "Untuk menanyakan alasan atau sebab suatu peristiwa, gunakan MENGAPA.",
-          exampleSentence: "Contoh: Mengapa Tono memakai payung?",
-          options: [
-            { id: "o1", label: "MENGAPA", category: "MENGAPA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-07",
-          stage: 1,
-          mode: "identify_question",
-          indicatorTag: "IND-1",
-          typeLabel: "STAGE 1 • IDENTIFIKASI",
-          categoryHint: "Bentuk Kalimat Tanya",
-          dailyContext: "Di papan tulis tertulis dua kalimat: 'Rani membawa buku.' dan 'Siapa yang membawa buku?'",
-          cluePrompt: "Tembak buah kata tanya pembuka yang menandai kalimat tanya di atas.",
-          expectedCategory: "SIAPA",
-          feedbackHint: "Kalimat tanya menanyakan informasi dan biasanya diakhiri tanda tanya '?'.",
-          exampleSentence: "Kalimat tanya: Siapa yang membawa buku?",
-          options: [
-            { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-08",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Orang / Tokoh",
-          dailyContext: "Ayah menjemput adik di depan gerbang sekolah sepulang pelajaran.",
-          cluePrompt: "Kita ingin menanyakan tokoh yang menjemput adik.",
-          expectedCategory: "SIAPA",
-          feedbackHint: "Tokoh atau orang yang melakukan tindakan ditanyakan dengan SIAPA.",
-          exampleSentence: "Contoh: Siapa yang menjemput adik?",
-          options: [
-            { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-09",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Waktu / Hari",
-          dailyContext: "Keluarga berencana pergi ke rumah nenek pada hari Minggu.",
-          cluePrompt: "Kita ingin menanyakan hari atau waktu pergi ke rumah nenek.",
-          expectedCategory: "KAPAN",
-          feedbackHint: "Hari Minggu menunjukkan waktu, sehingga kata tanya yang tepat adalah KAPAN.",
-          exampleSentence: "Contoh: Kapan kita pergi ke rumah nenek?",
-          options: [
-            { id: "o1", label: "KAPAN", category: "KAPAN", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "MENGAPA", category: "MENGAPA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "APA", category: "APA", isCorrect: false, isDistractor: true }
-          ]
-        },
-        {
-          id: "S1-10",
-          stage: 1,
-          mode: "identify_category",
-          indicatorTag: "IND-2",
-          typeLabel: "STAGE 1 • KATA TANYA",
-          categoryHint: "Tempat / Lokasi",
-          dailyContext: "Sepatu olahraga diletakkan di rak sepatu dekat pintu masuk.",
-          cluePrompt: "Kita ingin menanyakan tempat sepatu olahraga diletakkan.",
-          expectedCategory: "DIMANA",
-          feedbackHint: "Rak sepatu dekat pintu masuk adalah tempat, gunakan DIMANA.",
-          exampleSentence: "Contoh: Dimana sepatu olahraga diletakkan?",
-          options: [
-            { id: "o1", label: "DIMANA", category: "DIMANA", isCorrect: true, isDistractor: false },
-            { id: "o2", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: false },
-            { id: "o3", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: true }
-          ]
-        }
-      ];
-
-      const STAGE_2_MISSIONS = [
-        {
-          id: "S2-01",
-          stage: 2,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Benda / Hal",
           dailyContext: "Kalimat rumpang: '___ isi tas sekolahmu hari ini?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan isi tas.",
@@ -2949,11 +2920,11 @@
           ]
         },
         {
-          id: "S2-02",
-          stage: 2,
+          id: "S1-02",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Orang / Tokoh",
           dailyContext: "Kalimat rumpang: '___ guru olahraga di kelas kita?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan orang.",
@@ -2967,11 +2938,11 @@
           ]
         },
         {
-          id: "S2-03",
-          stage: 2,
+          id: "S1-03",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Waktu",
           dailyContext: "Kalimat rumpang: '___ kita pulang sekolah hari ini?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan waktu pulang.",
@@ -2985,11 +2956,11 @@
           ]
         },
         {
-          id: "S2-04",
-          stage: 2,
+          id: "S1-04",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Tempat",
           dailyContext: "Kalimat rumpang: '___ letak ruang perpustakaan?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan tempat.",
@@ -3003,11 +2974,11 @@
           ]
         },
         {
-          id: "S2-05",
-          stage: 2,
+          id: "S1-05",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Cara / Keadaan",
           dailyContext: "Kalimat rumpang: '___ kabarmu hari ini, teman?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan kabar/keadaan.",
@@ -3021,11 +2992,11 @@
           ]
         },
         {
-          id: "S2-06",
-          stage: 2,
+          id: "S1-06",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Alasan / Sebab",
           dailyContext: "Kalimat rumpang: '___ adik menangis di ruang tamu?'",
           cluePrompt: "Lengkapi bagian rumpang untuk menanyakan alasan.",
@@ -3039,11 +3010,11 @@
           ]
         },
         {
-          id: "S2-07",
-          stage: 2,
+          id: "S1-07",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-1",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Kalimat Tanya",
           dailyContext: "Kalimat rumpang: '___ nama hewan peliharaanmu?'",
           cluePrompt: "Pilih kata tanya yang tepat agar menjadi kalimat tanya lengkap.",
@@ -3057,11 +3028,11 @@
           ]
         },
         {
-          id: "S2-08",
-          stage: 2,
+          id: "S1-08",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Waktu",
           dailyContext: "Kalimat rumpang: '___ ulang tahunmu dirayakan?'",
           cluePrompt: "Pilih kata tanya yang melengkapi pertanyaan waktu.",
@@ -3075,11 +3046,11 @@
           ]
         },
         {
-          id: "S2-09",
-          stage: 2,
+          id: "S1-09",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Tempat",
           dailyContext: "Kalimat rumpang: '___ kamu menaruh pensil warna?'",
           cluePrompt: "Pilih kata tanya yang melengkapi pertanyaan tempat.",
@@ -3093,11 +3064,11 @@
           ]
         },
         {
-          id: "S2-10",
-          stage: 2,
+          id: "S1-10",
+          stage: 1,
           mode: "fill_blank",
           indicatorTag: "IND-2",
-          typeLabel: "STAGE 2 • LENGKAPI KALIMAT",
+          typeLabel: "STAGE 1 • LENGKAPI KALIMAT",
           categoryHint: "Orang / Tokoh",
           dailyContext: "Kalimat rumpang: '___ yang mengetuk pintu kelas?'",
           cluePrompt: "Pilih kata tanya yang melengkapi pertanyaan tokoh.",
@@ -3106,6 +3077,189 @@
           exampleSentence: "Kalimat lengkap: Siapa yang mengetuk pintu kelas?",
           options: [
             { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: true }
+          ]
+        }
+      ];
+
+      const STAGE_2_MISSIONS = [
+        {
+          id: "S2-01",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Tempat / Lokasi",
+          dailyContext: 'Jawaban: "Di perpustakaan."',
+          cluePrompt: "Kata tanya yang sesuai untuk menanyakan tempat tersebut adalah ....",
+          expectedCategory: "DIMANA",
+          feedbackHint: "Untuk menanyakan tempat atau lokasi, gunakan kata tanya DIMANA.",
+          exampleSentence: "Contoh: Dimana kamu membaca buku?",
+          options: [
+            { id: "o1", label: "DIMANA", category: "DIMANA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-02",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Orang / Tokoh",
+          dailyContext: 'Jawaban: "Pak Anton."',
+          cluePrompt: "Kata tanya yang sesuai untuk menanyakan nama orang tersebut adalah ....",
+          expectedCategory: "SIAPA",
+          feedbackHint: "Untuk menanyakan nama orang atau tokoh, gunakan kata tanya SIAPA.",
+          exampleSentence: "Contoh: Siapa nama wali kelasmu?",
+          options: [
+            { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-03",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Benda / Hal",
+          dailyContext: 'Kalimat: "Rani membeli pensil warna."',
+          cluePrompt: "Jika kita ingin menanyakan benda yang dibeli Rani, kata tanya yang tepat adalah ....",
+          expectedCategory: "APA",
+          feedbackHint: "Untuk menanyakan benda atau barang, gunakan kata tanya APA.",
+          exampleSentence: "Contoh: Apa yang dibeli Rani?",
+          options: [
+            { id: "o1", label: "APA", category: "APA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-04",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Waktu / Hari",
+          dailyContext: 'Jawaban: "Hari Jumat pagi."',
+          cluePrompt: "Kata tanya yang sesuai untuk menanyakan waktu kejadian tersebut adalah ....",
+          expectedCategory: "KAPAN",
+          feedbackHint: "Untuk menanyakan waktu, hari, atau jam, gunakan kata tanya KAPAN.",
+          exampleSentence: "Contoh: Kapan kegiatan kerja bakti dilaksanakan?",
+          options: [
+            { id: "o1", label: "KAPAN", category: "KAPAN", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "MENGAPA", category: "MENGAPA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-05",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Jumlah / Bilangan",
+          dailyContext: 'Kalimat: "Ada 6 buah apel di keranjang."',
+          cluePrompt: "Jika kita ingin menanyakan jumlah apel tersebut, kata tanya yang tepat adalah ....",
+          expectedCategory: "BERAPA",
+          feedbackHint: "Untuk menanyakan jumlah atau banyaknya benda, gunakan kata tanya BERAPA.",
+          exampleSentence: "Contoh: Berapa jumlah apel di keranjang?",
+          options: [
+            { id: "o1", label: "BERAPA", category: "BERAPA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-06",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Alasan / Sebab",
+          dailyContext: 'Jawaban: "Karena hujan deras."',
+          cluePrompt: "Kata tanya yang sesuai untuk menanyakan alasan atau sebab tersebut adalah ....",
+          expectedCategory: "MENGAPA",
+          feedbackHint: "Untuk menanyakan alasan atau sebab, gunakan kata tanya MENGAPA.",
+          exampleSentence: "Contoh: Mengapa kamu tidak jadi berangkat?",
+          options: [
+            { id: "o1", label: "MENGAPA", category: "MENGAPA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-07",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Cara / Keadaan",
+          dailyContext: 'Kalimat: "Budi melipat baju dengan rapi."',
+          cluePrompt: "Jika kita ingin menanyakan cara Budi melipat baju, kata tanya yang tepat adalah ....",
+          expectedCategory: "BAGAIMANA",
+          feedbackHint: "Untuk menanyakan cara atau keadaan, gunakan kata tanya BAGAIMANA.",
+          exampleSentence: "Contoh: Bagaimana cara Budi melipat baju?",
+          options: [
+            { id: "o1", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "MENGAPA", category: "MENGAPA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-08",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Pilihan",
+          dailyContext: 'Jawaban: "Sepatu yang warna hitam."',
+          cluePrompt: "Jika kita ingin memilih salah satu dari dua pilihan sepatu, kata tanya yang tepat adalah ....",
+          expectedCategory: "MANA",
+          feedbackHint: "Untuk menanyakan pilihan di antara beberapa benda, gunakan kata tanya MANA.",
+          exampleSentence: "Contoh: Sepatu mana yang akan kamu pakai?",
+          options: [
+            { id: "o1", label: "MANA", category: "MANA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "SIAPA", category: "SIAPA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-09",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Orang / Pelaku",
+          dailyContext: 'Kalimat: "Ibu memasak sup ayam di dapur."',
+          cluePrompt: "Jika kita ingin mengetahui siapa yang memasak, kata tanya yang tepat adalah ....",
+          expectedCategory: "SIAPA",
+          feedbackHint: "Untuk menanyakan orang atau pelaku kegiatan, gunakan kata tanya SIAPA.",
+          exampleSentence: "Contoh: Siapa yang memasak sup ayam di dapur?",
+          options: [
+            { id: "o1", label: "SIAPA", category: "SIAPA", isCorrect: true, isDistractor: false },
+            { id: "o2", label: "APA", category: "APA", isCorrect: false, isDistractor: false },
+            { id: "o3", label: "DIMANA", category: "DIMANA", isCorrect: false, isDistractor: true }
+          ]
+        },
+        {
+          id: "S2-10",
+          stage: 2,
+          mode: "identify_category",
+          indicatorTag: "IND-2",
+          typeLabel: "STAGE 2 • KATA TANYA",
+          categoryHint: "Letak / Tempat",
+          dailyContext: 'Jawaban: "Di atas lemari."',
+          cluePrompt: "Kata tanya yang sesuai untuk menanyakan letak benda tersebut adalah ....",
+          expectedCategory: "DIMANA",
+          feedbackHint: "Untuk menanyakan letak atau tempat benda, gunakan kata tanya DIMANA.",
+          exampleSentence: "Contoh: Dimana buku itu disimpan?",
+          options: [
+            { id: "o1", label: "DIMANA", category: "DIMANA", isCorrect: true, isDistractor: false },
             { id: "o2", label: "KAPAN", category: "KAPAN", isCorrect: false, isDistractor: false },
             { id: "o3", label: "BAGAIMANA", category: "BAGAIMANA", isCorrect: false, isDistractor: true }
           ]
@@ -3674,8 +3828,9 @@
       }
 
       function getIndicatorSummary() {
-        const ind1 = tracker.logs.filter((x) => x.indicatorTag === "IND-1");
-        const ind2 = tracker.logs.filter((x) => x.indicatorTag !== "IND-1");
+        const ind1 = tracker.logs.filter((x) => Number(x.stage) === 1);
+        const ind2 = tracker.logs.filter((x) => Number(x.stage) === 2);
+        const ind3 = tracker.logs.filter((x) => Number(x.stage) === 3);
 
         const calcGroup = (arr) => {
           const total = arr.length;
@@ -3692,6 +3847,7 @@
           studentName: tracker.studentName,
           ind1: calcGroup(ind1),
           ind2: calcGroup(ind2),
+          ind3: calcGroup(ind3),
           totalDistractorHits,
           totalAttempts,
           teacherRubric: { ...tracker.teacherRubric }
@@ -4514,20 +4670,84 @@
           onStageComplete: openStageReview
         });
 
-        let count = 3;
-        els.countdownNum.textContent = String(count);
-        setState(STATES.COUNTDOWN);
+        function showStageIntro(stageNumber, onStart) {
+          const overlay = document.getElementById("stageIntroOverlay");
+          const badge = document.getElementById("stageIntroBadge");
+          const title = document.getElementById("stageIntroTitle");
+          const desc = document.getElementById("stageIntroDesc");
+          const anim = document.getElementById("stageIntroAnim");
+          const example = document.getElementById("stageIntroExample");
+          const btn = document.getElementById("btnStartStageIntro");
 
-        countdownTimer = setInterval(() => {
-          count -= 1;
-          if (count > 0) {
-            els.countdownNum.textContent = String(count);
-          } else {
-            clearCountdown();
-            window.EngineGame.setPaused(false);
-            setState(STATES.PLAYING);
-          }
-        }, 700);
+          const configs = {
+            1: {
+              badge: "STAGE 1 • LENGKAPI KALIMAT",
+              title: "Lengkapi Kalimat Rumpang",
+              desc: "Baca kalimat yang masih kosong (___), lalu tembak buah berisi kata tanya yang tepat untuk melengkapinya.",
+              anim: `<div class="anim-s1-wrap">
+                <span>“</span>
+                <span class="anim-s1-blank"><span class="anim-s1-word">APA</span></span>
+                <span>isi tas sekolahmu?”</span>
+              </div>`,
+              example: `<strong>Contoh:</strong> “___ guru olahraga di kelas kita?” → Tembak buah bertuliskan <strong>SIAPA</strong>.`
+            },
+            2: {
+              badge: "STAGE 2 • TEBAK KATA TANYA",
+              title: "Pilih Kata Tanya yang Tepat",
+              desc: "Baca jawaban atau kalimat petunjuk di panel kanan, lalu bidik dan tembak buah kata tanya yang paling sesuai.",
+              anim: `<div class="anim-s2-wrap">
+                <div class="anim-fruit-pill"><img src="fruits/fruit-1.png" alt="buah 1"><span>SIAPA</span></div>
+                <div class="anim-fruit-pill target"><img src="fruits/fruit-2.png" alt="buah 2"><span>DIMANA</span></div>
+                <div class="anim-fruit-pill"><img src="fruits/fruit-3.png" alt="buah 3"><span>KAPAN</span></div>
+                <div class="anim-crosshair">🎯</div>
+              </div>`,
+              example: `<strong>Contoh:</strong> Jawaban: “Di perpustakaan.” → Tembak buah bertuliskan <strong>DIMANA</strong>.`
+            },
+            3: {
+              badge: "STAGE 3 • SUSUN KALIMAT",
+              title: "Susun Kalimat Tanya Berurutan",
+              desc: "Tembak buah potongan kata secara berurutan dari bagian 1, 2, hingga 3 agar tersusun menjadi kalimat tanya utuh!",
+              anim: `<div class="anim-s3-wrap">
+                <div class="anim-s3-step s1">1. Apa</div>
+                <span class="anim-s3-arrow">→</span>
+                <div class="anim-s3-step s2">2. judul buku</div>
+                <span class="anim-s3-arrow">→</span>
+                <div class="anim-s3-step s3">3. yang kamu baca?</div>
+              </div>`,
+              example: `<strong>Contoh:</strong> Tembak berurutan: <strong>1. Apa</strong> → <strong>2. judul buku</strong> → <strong>3. yang kamu baca?</strong>`
+            }
+          };
+
+          const cfg = configs[stageNumber] || configs[1];
+          badge.textContent = cfg.badge;
+          title.textContent = cfg.title;
+          desc.textContent = cfg.desc;
+          anim.innerHTML = cfg.anim;
+          example.innerHTML = cfg.example;
+
+          overlay.classList.add("active");
+          btn.onclick = () => {
+            overlay.classList.remove("active");
+            if (typeof onStart === "function") onStart();
+          };
+        }
+
+        showStageIntro(state.selectedStage, () => {
+          let count = 3;
+          els.countdownNum.textContent = String(count);
+          setState(STATES.COUNTDOWN);
+
+          countdownTimer = setInterval(() => {
+            count -= 1;
+            if (count > 0) {
+              els.countdownNum.textContent = String(count);
+            } else {
+              clearCountdown();
+              window.EngineGame.setPaused(false);
+              setState(STATES.PLAYING);
+            }
+          }, 700);
+        });
       }
 
       function renderReportScreen() {
@@ -4542,14 +4762,19 @@
             <strong>Kena Pengecoh/Bom:</strong> ${summary.totalDistractorHits}
           </div>
           <div class="stat-box">
-            <strong>Indikator 1 (Identifikasi Kalimat Tanya)</strong><br>
+            <strong>Indikator 1 (Stage 1: Lengkapi Kalimat Rumpang)</strong><br>
             Tepat Awal: ${summary.ind1.firstCorrect}/${summary.ind1.total}<br>
             Tuntas Akhir: ${summary.ind1.finalCorrect}/${summary.ind1.total} • Perbaikan: ${summary.ind1.repaired}
           </div>
           <div class="stat-box">
-            <strong>Indikator 2 (Jenis Kalimat Tanya)</strong><br>
+            <strong>Indikator 2 (Stage 2: Tebak Kata Tanya)</strong><br>
             Tepat Awal: ${summary.ind2.firstCorrect}/${summary.ind2.total}<br>
             Tuntas Akhir: ${summary.ind2.finalCorrect}/${summary.ind2.total} • Perbaikan: ${summary.ind2.repaired}
+          </div>
+          <div class="stat-box">
+            <strong>Indikator 3 (Stage 3: Susun Kalimat Tanya)</strong><br>
+            Tepat Awal: ${summary.ind3.firstCorrect}/${summary.ind3.total}<br>
+            Tuntas Akhir: ${summary.ind3.finalCorrect}/${summary.ind3.total} • Perbaikan: ${summary.ind3.repaired}
           </div>
         `;
 
@@ -4937,5 +5162,17 @@
       setState(STATES.IDLE);
     })();
   </script>
+  <div id="stageIntroOverlay" aria-live="polite">
+    <div class="stage-intro-card">
+      <span id="stageIntroBadge" class="stage-intro-badge">STAGE 1</span>
+      <h2 id="stageIntroTitle" class="stage-intro-title">Lengkapi Kalimat Tanya</h2>
+      <p id="stageIntroDesc" class="stage-intro-desc"></p>
+      <div id="stageIntroAnim" class="stage-intro-anim-box"></div>
+      <div id="stageIntroExample" class="stage-intro-example"></div>
+      <button id="btnStartStageIntro" type="button" class="btn btn-primary" style="width:100%; font-size:1.05rem; padding:12px;">
+        🚀 Mulai Stage Ini!
+      </button>
+    </div>
+  </div>
 </body>
 </html>
